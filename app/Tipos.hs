@@ -45,3 +45,34 @@ data PlanoDeTreino = PlanoDeTreino
   { rotinaSemanal     :: PlanoSemanal
   , recomendacaoExtra :: String        
   } deriving (Show)
+
+-- Análise de dados
+
+data RegistroTreino = RegistroTreino
+  { nomeExReg  :: String
+  , cargaAtual :: Double
+  , repsAtual  :: Int
+  } deriving (Show, Eq)
+
+type RegistroMensal = [RegistroTreino]
+
+type RegistroQuadrimestral = [RegistroMensal]
+
+data AvaliacaoQuadrimestral = AvaliacaoQuadrimestral
+  { historico     :: RegistroQuadrimestral
+  , pesoFinal     :: Double
+  , gorduraFinal  :: Double
+  } deriving (Show) 
+
+data EvolucaoFisica = Hipertrofia | Emagrecimento | GanhoDeGordura | Manutencao 
+  deriving (Show, Eq)
+
+data EvolucaoTreino = ForcaAumentou | ForcaCaiu | Manteve 
+  deriving (Show, Eq)
+
+data ResultadoReavaliacao = ResultadoReavaliacao
+  { usuarioAtualizado :: Usuario
+  , statusFisico      :: EvolucaoFisica
+  , statusTreino      :: EvolucaoTreino
+  , novoPlano         :: PlanoDeTreino
+  } deriving (Show)
